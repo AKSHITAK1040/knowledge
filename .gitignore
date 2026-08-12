@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Virtual environment — never commit this (huge)
+.venv/
+venv/
+env/
+
+# Secrets — NEVER commit API keys
+.env
+
+# Databases & vector stores (large binary files)
+knowledgeos.db
+knowledgeos_eval.db
+knowledgeos_memory.sqlite
+*.db
+*.sqlite
+
+# Uploaded user documents (private content)
+uploaded_documents/
+
+# Log files
+*.log
+backend.local.err.log
+backend.local.out.log
+streamlit.local.err.log
+streamlit.local.out.log
+
+# Evaluation output (auto-generated)
+evaluation_report.json
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,32 @@
+services:
+  backend:
+    image: python:3.10-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      USE_MOCK_LLM: ${USE_MOCK_LLM:-false}
+      MILVUS_DB_PATH: /app/knowledgeos.db
+    command: >
+      bash -lc "pip install -r requirements.txt &&
+      uvicorn backend.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    image: python:3.10-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "8501:8501"
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
+    command: >
+      bash -lc "pip install -r requirements.txt &&
+      streamlit run frontend/app.py --server.address 0.0.0.0 --server.port 8501"
